@@ -4,6 +4,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BASIC_DATA = PROJECT_ROOT / "webui" / "components" / "projects" / "project-edit-basic-data.html"
+EDIT_MODAL = PROJECT_ROOT / "webui" / "components" / "projects" / "project-edit.html"
 EDITORS = [
     PROJECT_ROOT / "webui" / "components" / "projects" / "project-edit-instructions.html",
     PROJECT_ROOT / "webui" / "components" / "projects" / "project-edit-secrets.html",
@@ -33,3 +34,11 @@ def test_project_agent_select_edits_the_header_field() -> None:
     assert "(unavailable)" in store
     assert "$store.projects.editSelectedProjectAgents()" in markup
     assert 'openAgentEditor?.({ view: "manage", projectName: project.name })' in store
+
+
+def test_both_edit_save_buttons_lock_on_the_store_saving_flag() -> None:
+    markup = EDIT_MODAL.read_text(encoding="utf-8")
+    save_buttons = re.findall(r"<button\b[^>]*confirmEdit\(\)[^>]*>", markup)
+    assert len(save_buttons) == 2
+    for button in save_buttons:
+        assert ':disabled="$store.projects.saving"' in button

@@ -29,6 +29,7 @@
 - Project switches use the shared form-group spacing to stack the title, description, and switch. Each checkbox references its title and description.
 - `project-selector.html` caps its dropdown with `--project-dropdown-available-height`, recomputed from the trigger's viewport position on open and on window resize, so the menu never extends past the window bottom and its rows stay scrollable in short windows. The cap floors at zero like the model switcher, so a trigger near the bottom edge yields a collapsed menu instead of a menu outside the viewport; the shared `.dropdown-menu` `overflow-y: auto` provides the scrolling.
 - `#time-date-container` stacks above the composer `#input-section`, so the open project dropdown paints over the chat input; the mobile sidebar overlay stays one layer above the container. Do not lower the container below the composer again.
+- Edit project locks both Save buttons and shows the busy state for the whole save, so a second click cannot start a second save. The store's `saving` flag covers the save, the list reload and the modal close. Cancel and Delete stay enabled.
 
 ## Work Guidance
 

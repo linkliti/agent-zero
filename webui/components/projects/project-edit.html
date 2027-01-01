@@ -20,7 +20,18 @@
                     </div>
                     <div class="buttons-right">
                         <button type="button" class="button confirm"
-                            @click="$store.projects.confirmEdit()">Save</button>
+                            @click="$store.projects.confirmEdit()"
+                            :disabled="$store.projects.saving">
+                            <template x-if="$store.projects.saving">
+                                <span class="button-loading">
+                                    <span class="spinner"></span>
+                                    <span>Saving...</span>
+                                </span>
+                            </template>
+                            <template x-if="!$store.projects.saving">
+                                <span>Save</span>
+                            </template>
+                        </button>
                         <button type="button" class="button cancel"
                             @click="$store.projects.cancelEdit()">Cancel</button>
                     </div>
@@ -81,7 +92,18 @@
                     </div>
                     <div class="buttons-right">
                         <button type="button" class="button confirm"
-                            @click="$store.projects.confirmEdit()">Save</button>
+                            @click="$store.projects.confirmEdit()"
+                            :disabled="$store.projects.saving">
+                            <template x-if="$store.projects.saving">
+                                <span class="button-loading">
+                                    <span class="spinner"></span>
+                                    <span>Saving...</span>
+                                </span>
+                            </template>
+                            <template x-if="!$store.projects.saving">
+                                <span>Save</span>
+                            </template>
+                        </button>
                         <button type="button" class="button cancel"
                             @click="$store.projects.cancelEdit()">Cancel</button>
                     </div>

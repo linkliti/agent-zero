@@ -18,6 +18,7 @@ const model = {
   projectList: [],
   selectedProject: null,
   editData: null,
+  saving: false,
   colors: [
     "#7b2cbf", // Deep Purple
     "#8338ec", // Blue Violet
@@ -201,9 +202,14 @@ const model = {
   },
 
   async confirmEdit() {
-    const project = await this.saveSelectedProject(false);
-    await this.loadProjectsList();
-    await modals.closeModal(editModal);
+    this.saving = true;
+    try {
+      const project = await this.saveSelectedProject(false);
+      await this.loadProjectsList();
+      await modals.closeModal(editModal);
+    } finally {
+      this.saving = false;
+    }
   },
 
   async connectGitRemote(gitUrl, gitToken = "") {
